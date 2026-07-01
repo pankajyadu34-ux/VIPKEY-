@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Unlocked</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #0b0b0b;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 400px;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .sub-title {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background-color: #121212;
+            border: 1px solid #1f1f1f;
+            border-radius: 20px;
+            padding: 30px 20px;
+            box-shadow: 0 10px 30px rgba(155, 93, 229, 0.15); /* Purple Shadow */
+        }
+
+        .status {
+            color: #b700ff; /* Bright Purple Title */
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .instruction {
+            color: #aaaaaa;
+            font-size: 0.85rem;
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+
+        .key-box {
+            border: 2px dashed #7b2cbf; /* Purple Border */
+            border-radius: 10px;
+            padding: 15px;
+            font-size: 1.1rem;
+            color: #b700ff; /* Purple Key Text */
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+            background-color: #0a0a0a;
+            word-break: break-all;
+        }
+
+        .copy-btn {
+            width: 100%;
+            background-color: #ffffff;
+            color: #000000;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .copy-btn:hover {
+            background-color: #e0e0e0;
+        }
+
+        .footer {
+            margin-top: 40px;
+            color: #555;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Top Section -->
+        <h1>Access Unlocked</h1>
+        <p class="sub-title">Your device-locked license key is ready.</p>
+
+        <!-- Main Card -->
+        <div class="card">
+            <div class="status">Generation Success!</div>
+            <!-- Aapka Custom Text -->
+            <p class="instruction">VIP Access Granted! Your premium key has been generated successfully. Copy it now!</p>
+            
+            <!-- Key Display -->
+            <div class="key-box" id="licenseKey">LOADING-KEY...</div>
+            
+            <!-- Copy Button -->
+            <button class="copy-btn" id="copyBtn" onclick="copyKey()">Copy to Clipboard</button>
+        </div>
+
+        <!-- Aapka Channel Name -->
+        <div class="footer">BMT H4X</div>
+    </div>
+
+    <script>
+        // URL se "key" value nikalne ka logic
+        const urlParams = new URLSearchParams(window.location.search);
+        let key = urlParams.get('key');
+
+        // Agar URL me key nahi milti toh Aapki Custom Key dikhegi
+        if (!key) {
+            key = "VIP-ALCO-057D"; 
+        }
+
+        // Key ko screen par dikhana
+        document.getElementById('licenseKey').innerText = key;
+
+        // Copy to Clipboard Function
+        function copyKey() {
+            const keyText = document.getElementById('licenseKey').innerText;
+            const button = document.getElementById('copyBtn');
+
+            navigator.clipboard.writeText(keyText).then(() => {
+                // Copy hone ke baad button purple ho jayega
+                button.innerText = "Copied!";
+                button.style.backgroundColor = "#b700ff";
+                button.style.color = "#ffffff";
+                
+                setTimeout(() => {
+                    button.innerText = "Copy to Clipboard";
+                    button.style.backgroundColor = "#ffffff";
+                    button.style.color = "#000000";
+                }, 2000);
+            }).catch(err => {
+                alert("Failed to copy text: ", err);
+            });
+        }
+    </script>
+
+</body>
+</html>
